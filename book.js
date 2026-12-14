@@ -28,6 +28,15 @@
     });
     return out;
   }
+  var lastAuthStudent = '';
+  function authTick() {
+    var s = signedStudent();
+    if (!s || s === lastAuthStudent) return;
+    lastAuthStudent = s;
+    cloudStarted = false;
+    cloudReady = false;
+    loadCloudProgress();
+  }
   function loadCloudProgress(done) {
     if (cloudStarted) { if (done) done(); return; }
     cloudStarted = true;
@@ -585,6 +594,7 @@
     return { qz: qz, attempts: ats };
   }
   function enterQuizStep() {
+    document.body.dataset.step = 'quiz';
     var info = quizInfo();
     if (quizActive) return renderQuiz();
     if (info.qz.perfect || info.attempts.length >= 3) return renderQuizResult(info.qz, info.attempts);
@@ -856,6 +866,7 @@
       $('#help').onclick = howTo;
       var l0 = local();
       REC.books = (l0 && l0.books) || {};
+      lastAuthStudent = signedStudent();
       loadCloudProgress(function () {
         var l = local();
         REC.books = mergeBooks(l.books || {}, REC.books || {});
@@ -864,6 +875,7 @@
           $('.bcover p').textContent = 'Finished · quiz ' + (b.quiz && b.quiz.last ? b.quiz.last.right + '/' + b.quiz.last.total : '—');
         }
       });
+      setInterval(authTick, 1200);
       window.addEventListener('resize', function () {
         var h = document.querySelector('.text');
         if (h) fitText(h);
