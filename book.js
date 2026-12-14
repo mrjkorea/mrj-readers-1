@@ -854,10 +854,11 @@
         setTimeout(preloadPronounce, 400);
       };
       $('#help').onclick = howTo;
-      local();
+      var l0 = local();
+      REC.books = (l0 && l0.books) || {};
       loadCloudProgress(function () {
         var l = local();
-        REC.books = mergeBooks(REC.books || {}, l.books || {});
+        REC.books = mergeBooks(l.books || {}, REC.books || {});
         var b = bookState();
         if (b.done) {
           $('.bcover p').textContent = 'Finished · quiz ' + (b.quiz && b.quiz.last ? b.quiz.last.right + '/' + b.quiz.last.total : '—');
