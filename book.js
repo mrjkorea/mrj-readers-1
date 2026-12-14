@@ -635,7 +635,8 @@
     var attempts = info.attempts.slice();
     var right = 0, wrong = [];
     B.quiz.forEach(function (q, i) {
-      if (answers[i] === q.answer) right++;
+      var correct = (q.answer != null ? q.answer : q.a);
+      if (answers[i] === correct) right++;
       else wrong.push(i);
     });
     var total = B.quiz.length;
